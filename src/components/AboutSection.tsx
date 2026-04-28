@@ -31,7 +31,7 @@ export default function AboutSection() {
         }
       );
 
-      // Trigger image color when in the center of the viewport
+      // Trigger image color when in the center of the viewport (all devices)
       ScrollTrigger.create({
         trigger: imageRef.current,
         start: "top 70%", // Becomes colored when the top of the image hits 70% of viewport
@@ -50,8 +50,7 @@ export default function AboutSection() {
     <section
       id="about"
       ref={sectionRef}
-      className="relative w-full py-24 sm:py-32 px-8 sm:px-16 lg:px-32 xl:px-48"
-      style={{ background: "#222222" }}
+      className="relative w-full pt-24 pb-12 sm:pt-32 sm:pb-16 px-8 sm:px-16 lg:px-32 xl:px-48"
     >
       <div className="max-w-[1600px] mx-auto">
         {/* Title */}

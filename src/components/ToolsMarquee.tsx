@@ -171,13 +171,6 @@ const tools: Tool[] = [
     bgTint: "rgba(66, 133, 244, 0.07)",
   },
   {
-    name: "SendGrid",
-    icon: "https://cdn.simpleicons.org/sendgrid/009DD9",
-    color: "#009DD9",
-    borderColor: "rgba(0, 157, 217, 0.5)",
-    bgTint: "rgba(0, 157, 217, 0.07)",
-  },
-  {
     name: "Vercel",
     icon: "https://cdn.simpleicons.org/vercel/FFFFFF",
     color: "#FFFFFF",
@@ -193,20 +186,10 @@ function ToolCard({ tool }: { tool: Tool }) {
   const cardRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth >= 640) {
-        setIsCentered(false);
-      }
-    };
-    
-    window.addEventListener('resize', handleResize);
-    
     // Create an observer that triggers when the element enters the middle 40% of the screen
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (window.innerWidth < 640) {
-          setIsCentered(entry.isIntersecting);
-        }
+        setIsCentered(entry.isIntersecting);
       },
       {
         root: null,
@@ -221,7 +204,6 @@ function ToolCard({ tool }: { tool: Tool }) {
     }
 
     return () => {
-      window.removeEventListener('resize', handleResize);
       observer.disconnect();
     };
   }, []);
@@ -331,7 +313,6 @@ export default function ToolsMarquee() {
       ref={sectionRef}
       id="tools"
       className="relative py-24 sm:py-32"
-      style={{ background: "#222222" }}
     >
       {/* Title */}
       <div ref={titleRef} className="text-center mb-14 px-4">

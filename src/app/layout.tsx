@@ -72,8 +72,15 @@ export default function RootLayout({
       lang="en"
       className={`${plusJakartaSans.variable} font-sans h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#0a0a0a] lg:px-4 lg:pt-4">
-        <div className="flex-1 w-full bg-[#222222] lg:rounded-t-[2.5rem] lg:border-t lg:border-l lg:border-r border-white/10 overflow-x-hidden relative shadow-2xl flex flex-col">
+      <body className="min-h-full flex flex-col relative bg-[#222222]">
+        <div 
+          className="fixed inset-0 pointer-events-none z-0" 
+          style={{
+            backgroundImage: "radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px)",
+            backgroundSize: "24px 24px"
+          }}
+        />
+        <div className="relative z-10 flex flex-col flex-1">
           {children}
         </div>
       </body>

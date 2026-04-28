@@ -1,5 +1,6 @@
 import Hero from "@/components/Hero";
 import AboutSection from "@/components/AboutSection";
+import ProjectsSection from "@/components/ProjectsSection";
 import ToolsMarquee from "@/components/ToolsMarquee";
 import Navbar from "@/components/Navbar";
 
@@ -10,6 +11,8 @@ export default function Home() {
       <Hero />
       <AboutSection />
       <ToolsMarquee />
+      <ProjectsSection />
+
     </main>
   );
 }

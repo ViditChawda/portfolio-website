@@ -54,7 +54,6 @@ export default function Hero() {
       ref={containerRef}
       id="hero"
       className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden"
-      style={{ background: "#222222" }}
     >
       {/* Splash Screen Blob */}
       <div
