@@ -71,15 +71,15 @@ export default function Hero() {
       />
 
       {/* Content */}
-      <div className="relative z-10 w-full flex flex-col justify-end min-h-[100svh] pt-32 sm:pt-[15vh] pb-8 sm:pb-12">
+      <div className="relative z-10 w-full flex flex-col justify-end min-h-[100svh] pt-32 sm:pt-[15vh] pb-24 sm:pb-12">
         
         {/* Top Left Content */}
-        <div className="w-full flex justify-start mb-4 sm:mb-12 px-6 sm:px-12 lg:px-12">
+        <div className="w-full flex justify-start mb-4 sm:mb-12 px-6 sm:px-12 lg:px-20">
           <div className="flex flex-col items-start max-w-[280px] sm:max-w-[440px]">
             <p
               ref={subtextRef}
               className="text-[1.1rem] sm:text-2xl leading-relaxed sm:leading-relaxed text-left"
-              style={{ color: "#a3a3a3", fontFamily: "'Google Sans', 'Product Sans', sans-serif", fontWeight: 400 }}
+              style={{ color: "#a3a3a3", fontWeight: 400 }}
             >
               Howdy! Meet your trusted development partner, crafting clean and intuitive digital experiences.
             </p>
@@ -87,16 +87,15 @@ export default function Hero() {
         </div>
 
         {/* Bottom Massive Heading */}
-        <div className="flex flex-col items-start w-full relative px-6 sm:px-0 overflow-hidden">
+        <div className="flex flex-col items-start w-full relative px-6 sm:px-0 pb-2 sm:pb-6">
           <h1
             ref={nameRef}
-            className="font-medium leading-[0.85] sm:leading-[0.8] select-none text-left sm:whitespace-nowrap sm:w-full sm:text-center"
+            className="font-medium leading-none select-none text-left sm:whitespace-nowrap sm:w-full sm:text-center"
             style={{
-              fontFamily: "'Google Sans', 'Product Sans', sans-serif",
-              fontSize: "clamp(5rem, 16vw, 30rem)",
+              fontSize: "clamp(5rem, 14.5vw, 30rem)",
               color: "#FFFFFF",
-              letterSpacing: "-0.01em",
-              marginLeft: "-0.01em" 
+              letterSpacing: "-0.02em",
+              marginLeft: "-0.02em" 
             }}
           >
             <span className="block sm:inline">Vidit</span>

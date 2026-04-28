@@ -4,19 +4,6 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-    
-    // Check on initial load
-    handleScroll();
-    
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   return (
     <>
@@ -33,13 +20,16 @@ export default function Navbar() {
       />
 
       <header
-        className={`fixed top-6 left-1/2 -translate-x-1/2 z-[100] transition-all duration-500 ease-out px-2 ${
-          scrolled
-            ? "bg-[#222222]/60 backdrop-blur-xl border border-white/10 shadow-2xl py-2 sm:py-3 rounded-full"
-            : "bg-transparent border border-transparent py-2 sm:py-3 rounded-full"
-        }`}
+        className="fixed top-6 left-1/2 -translate-x-1/2 z-[100] transition-all duration-500 ease-out px-2 bg-[#222222]/60 backdrop-blur-xl border border-white/10 shadow-2xl py-2 sm:py-3 rounded-full"
       >
-        <nav className="flex items-center justify-center gap-6 sm:gap-12 px-6 sm:px-8">
+        <nav className="flex items-center justify-center gap-4 sm:gap-8 px-6 sm:px-8">
+          <Link
+            href="#hero"
+            className="text-sm sm:text-base font-bold text-white tracking-widest uppercase"
+          >
+            VC
+          </Link>
+          <div className="w-px h-4 bg-white/20" />
           <Link
             href="#work"
             className="text-xs sm:text-sm font-medium text-[#a3a3a3] hover:text-white transition-colors tracking-widest uppercase"
