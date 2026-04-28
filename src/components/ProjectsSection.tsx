@@ -24,14 +24,7 @@ const projects: Project[] = [
     image: "/images/medione.png",
     link: "https://medione.io",
   },
-  {
-    title: "Premkaksh.in",
-    description:
-      "A premium couples date-booking platform offering customisable occasion packages and real-time slot availability managed via Firestore. Built with fluid GSAP UI animations, highly optimized media delivery via Cloudinary, and secure payment processing through Razorpay.",
-    tags: ["Firestore", "Tailwind CSS", "GSAP", "Cloudinary", "Razorpay"],
-    image: "/images/premkaksh.png",
-    link: "https://premkaksh.in",
-  },
+
   {
     title: "Sportqo.com",
     description:
@@ -47,6 +40,14 @@ const projects: Project[] = [
     tags: ["TypeScript", "Tailwind CSS", "shadcn/ui", "Stripe", "AI Generation"],
     image: "/images/recipe-genie.png",
     link: "https://therecipegenie.com",
+  },
+  {
+    title: "Premkaksh.in",
+    description:
+      "A premium couples date-booking platform offering customisable occasion packages and real-time slot availability managed via Firestore. Built with fluid GSAP UI animations, highly optimized media delivery via Cloudinary, and secure payment processing through Razorpay.",
+    tags: ["Firestore", "Tailwind CSS", "GSAP", "Cloudinary", "Razorpay"],
+    image: "/images/premkaksh.png",
+    link: "https://premkaksh.in",
   },
 ];
 
@@ -133,10 +134,10 @@ export default function ProjectsSection() {
               ref={(el) => {
                 projectRefs.current[index] = el;
               }}
-              className="py-10 border-t border-white/5 last:border-b flex flex-col lg:flex-row items-start lg:items-stretch justify-between group"
+              className="py-10 border-t border-white/5 last:border-b flex flex-col-reverse lg:flex-row gap-10 lg:gap-0 items-start lg:items-center justify-between group"
             >
               {/* Left Side: Details & Tags */}
-              <div className="flex-1 lg:pr-16 flex flex-col items-start text-left w-full justify-between py-2">
+              <div className="flex-1 lg:pr-16 flex flex-col items-start text-left w-full">
                 <div>
                   <h3 className="text-2xl sm:text-3xl font-semibold text-white mb-4 tracking-tight">
                     {project.title}
@@ -161,7 +162,7 @@ export default function ProjectsSection() {
 
                 <a
                   href={project.link}
-                  className="inline-flex items-center gap-2 text-sm font-semibold tracking-widest uppercase text-white hover:text-[#a3a3a3] transition-colors mt-auto"
+                  className="inline-flex items-center gap-2 text-sm font-semibold tracking-widest uppercase text-white hover:text-[#a3a3a3] transition-colors"
                 >
                   View Project
                   <svg
@@ -182,7 +183,7 @@ export default function ProjectsSection() {
               </div>
 
               {/* Right Side: Image */}
-              <div className="relative rounded-2xl w-full lg:w-[420px] xl:w-[520px] aspect-[16/10] lg:aspect-[4/3] overflow-hidden border border-white/5 bg-[#1a1a1a] flex-shrink-0 mt-10 lg:mt-0">
+              <div className="relative rounded-2xl w-full lg:w-[420px] xl:w-[520px] aspect-[16/10] lg:aspect-[16/9] overflow-hidden border border-white/5 bg-[#1a1a1a] flex-shrink-0">
                 <Image
                   src={project.image}
                   alt={project.title}
