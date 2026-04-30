@@ -5,6 +5,7 @@ import ToolsMarquee from "@/components/ToolsMarquee";
 import ContactSection from "@/components/ContactSection";
 import CommunitySection from "@/components/CommunitySection";
 import Footer from "@/components/Footer";
+import ExperienceSticky from "@/components/ExperienceSticky";
 import Navbar from "@/components/Navbar";
 export default function Home() {
   return (
@@ -12,6 +13,8 @@ export default function Home() {
       <Navbar />
       <Hero />
       <AboutSection />
+      <ExperienceSticky />
+
       <ToolsMarquee />
       <ProjectsSection />
       <CommunitySection />

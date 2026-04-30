@@ -46,7 +46,7 @@ export default function Navbar() {
           </Link>
           <div className="w-px h-4 bg-white/20 hidden sm:block" />
           <div className="hidden sm:flex items-center gap-6">
-            <CubeLink href="#work">Work</CubeLink>
+            <CubeLink href="#work">Projects</CubeLink>
             <CubeLink href="#about">About</CubeLink>
             <CubeLink href="#contact">Contact</CubeLink>
           </div>

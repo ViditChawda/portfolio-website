@@ -74,13 +74,13 @@ export default function Hero() {
         
         {/* Top Left Content */}
         <div className="w-full flex justify-start mb-4 sm:mb-12 px-6 sm:px-12 lg:px-20">
-          <div className="flex flex-col items-start max-w-[280px] sm:max-w-[440px]">
+          <div className="flex flex-col items-start max-w-[280px] sm:max-w-[460px]">
             <p
               ref={subtextRef}
               className="text-[1.1rem] sm:text-2xl leading-relaxed sm:leading-relaxed text-left"
               style={{ color: "#a3a3a3", fontWeight: 400 }}
             >
-              Howdy! Meet your trusted development partner, crafting clean and intuitive digital experiences.
+              Software Engineer specializing in building scalable architectures and premium digital experiences.
             </p>
           </div>
         </div>
