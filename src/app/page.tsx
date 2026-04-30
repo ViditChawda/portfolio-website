@@ -3,9 +3,9 @@ import AboutSection from "@/components/AboutSection";
 import ProjectsSection from "@/components/ProjectsSection";
 import ToolsMarquee from "@/components/ToolsMarquee";
 import ContactSection from "@/components/ContactSection";
+import CommunitySection from "@/components/CommunitySection";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
-
 export default function Home() {
   return (
     <main className="relative">
@@ -14,6 +14,7 @@ export default function Home() {
       <AboutSection />
       <ToolsMarquee />
       <ProjectsSection />
+      <CommunitySection />
       <ContactSection />
       <Footer />
     </main>

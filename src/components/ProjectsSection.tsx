@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState, useMemo } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -17,14 +17,21 @@ interface Project {
 
 const projects: Project[] = [
   {
+    title: "TrackMyCare.com",
+    description:
+      "A secure healthcare platform that centralises all medical reports from various clinics and hospitals in one place. Patients can manage, store, and share specific reports with doctors in just a few clicks — with Algolia powering instant search across records, Cloudinary for medical image delivery, SendGrid for email notifications, and Firebase Authentication for industry-standard security.",
+    tags: ["React", "TypeScript", "Firebase Auth", "Stripe", "Cloudinary", "Algolia", "SendGrid", "Tailwind CSS"],
+    image: "/images/trackmycare.png",
+    link: "https://trackmycare.com",
+  },
+  {
     title: "Medione.io",
     description:
       "A comprehensive e-commerce health platform covering hair fall, weight loss, and skincare. Engineered with four distinct role-based modules (Customer, Admin, Doctor, Pharmacist) and a dedicated landing page. Features include a full product catalogue, Stripe payment integration, real-time admin dashboards, and strict Firebase Security Rules for fine-grained data access.",
-    tags: ["TypeScript", "Typesense", "Firestore", "Firebase Auth", "Stripe", "SendGrid"],
+    tags: ["TypeScript", "Typesense", "Firestore", "Firebase Auth", "Stripe", "SendGrid", "Cloudinary"],
     image: "/images/medione.png",
     link: "https://medione.io",
   },
-
   {
     title: "Sportqo.com",
     description:
@@ -32,6 +39,14 @@ const projects: Project[] = [
     tags: ["TypeScript", "React.js", "Firebase", "Stripe", "Firestore"],
     image: "/images/sportqo.png",
     link: "https://sportqo.com",
+  },
+  {
+    title: "Premkaksh.in",
+    description:
+      "A premium couples date-booking platform offering customisable occasion packages and real-time slot availability managed via Firestore. Built with fluid GSAP UI animations, highly optimized media delivery via Cloudinary, and secure payment processing through Razorpay.",
+    tags: ["React", "Firestore", "Tailwind CSS", "GSAP", "Cloudinary", "Razorpay", "Resend"],
+    image: "/images/premkaksh.png",
+    link: "https://premkaksh.in",
   },
   {
     title: "TheRecipeGenie.com",
@@ -42,23 +57,59 @@ const projects: Project[] = [
     link: "https://therecipegenie.com",
   },
   {
-    title: "Premkaksh.in",
+    title: "GDGNagpur.in",
     description:
-      "A premium couples date-booking platform offering customisable occasion packages and real-time slot availability managed via Firestore. Built with fluid GSAP UI animations, highly optimized media delivery via Cloudinary, and secure payment processing through Razorpay.",
-    tags: ["Firestore", "Tailwind CSS", "GSAP", "Cloudinary", "Razorpay"],
-    image: "/images/premkaksh.png",
-    link: "https://premkaksh.in",
+      "The official event platform for Google Developers Group Nagpur — a community-driven initiative launched in 2019. Built to showcase and manage all events conducted by GDG Nagpur, with a dynamic content pipeline powered by Firebase and optimized media delivery via Cloudinary CDN.",
+    tags: ["Next.js", "Firebase", "Firestore", "Cloudinary", "TypeScript"],
+    image: "/images/gdgnagpur.png",
+    link: "https://gdgnagpur.in",
+  },
+  {
+    title: "HackNagpur 2.0",
+    description:
+      "Landing page and registration platform for HackNagpur 2.0 — Central India's largest community-led hackathon, bringing together 200+ curated developers for 24 hours of innovation. Features a live countdown timer, registration flow, sponsor showcase, and prize details, all backed by Firebase and served with Cloudinary CDN.",
+    tags: ["Next.js", "Tailwind CSS", "Firebase", "Cloudinary"],
+    image: "/images/hacknagpur.png",
+    link: "#",
+  },
+  {
+    title: "URL Shortener",
+    description:
+      "A personal practice project exploring backend systems and cloud infrastructure. Built a production-grade URL shortener with AWS RDS (PostgreSQL) as the primary database, Redis for high-performance caching of frequently accessed short links, and deployed on an AWS EC2 instance — demonstrating real-world knowledge of distributed systems and caching strategies.",
+    tags: ["AWS EC2", "AWS RDS", "Redis", "PostgreSQL", "Vercel"],
+    image: "/images/url-shortener.png",
+    link: "https://url-shortner-blond-nine.vercel.app/",
   },
 ];
+
+const FEATURED_COUNT = 4;
+
+// Deduplicated & sorted list of all tags across all projects
+const allTags = ["All", ...Array.from(new Set(projects.flatMap((p) => p.tags))).sort()];
 
 export default function ProjectsSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLDivElement>(null);
   const projectRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const [showAll, setShowAll] = useState(false);
+  const [activeFilter, setActiveFilter] = useState("All");
+
+  // Filtered project list based on active tag
+  const filteredProjects = useMemo(() => {
+    if (activeFilter === "All") return projects;
+    return projects.filter((p) => p.tags.includes(activeFilter));
+  }, [activeFilter]);
+
+  // Visible projects based on showAll state
+  const visibleProjects = useMemo(() => {
+    if (showAll || activeFilter !== "All") return filteredProjects;
+    return filteredProjects.slice(0, FEATURED_COUNT);
+  }, [filteredProjects, showAll, activeFilter]);
+
+  const hasMore = activeFilter === "All" && filteredProjects.length > FEATURED_COUNT;
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Title animation
       gsap.fromTo(
         titleRef.current,
         { y: 50, opacity: 0 },
@@ -74,27 +125,44 @@ export default function ProjectsSection() {
           },
         }
       );
+    }, sectionRef);
 
-      // Scroll-triggered colorization for each project image
+    return () => ctx.revert();
+  }, []);
+
+  // Re-register scroll triggers whenever visible projects change
+  useEffect(() => {
+    const triggers: ScrollTrigger[] = [];
+
+    // Small delay to let the DOM settle before measuring positions
+    const timeout = setTimeout(() => {
       projectRefs.current.forEach((ref) => {
         if (!ref) return;
         const imageElement = ref.querySelector(".project-image");
         if (imageElement) {
-          ScrollTrigger.create({
+          const trigger = ScrollTrigger.create({
             trigger: ref,
-            start: "top 65%", // Image becomes colored when container hits 65% of viewport
-            end: "bottom 35%", // Becomes grayscale again when bottom hits 35%
+            start: "top 65%",
+            end: "bottom 35%",
             onEnter: () => imageElement.classList.remove("grayscale"),
             onLeave: () => imageElement.classList.add("grayscale"),
             onEnterBack: () => imageElement.classList.remove("grayscale"),
             onLeaveBack: () => imageElement.classList.add("grayscale"),
           });
+          triggers.push(trigger);
         }
       });
-    }, sectionRef);
 
-    return () => ctx.revert();
-  }, []);
+      // Refresh ALL ScrollTriggers so other sections (e.g. CommunitySection)
+      // recalculate their scroll positions after the page height changed
+      ScrollTrigger.refresh();
+    }, 50);
+
+    return () => {
+      clearTimeout(timeout);
+      triggers.forEach((t) => t.kill());
+    };
+  }, [visibleProjects]);
 
   return (
     <section
@@ -104,7 +172,7 @@ export default function ProjectsSection() {
     >
       <div className="max-w-[1600px] mx-auto">
         {/* Title */}
-        <div ref={titleRef} className="mb-14 flex flex-col items-center text-center">
+        <div ref={titleRef} className="mb-10 flex flex-col items-center text-center">
           <p
             className="text-xs sm:text-sm tracking-[0.4em] uppercase mb-4"
             style={{ color: "#7B7B7B", fontFamily: "var(--font-sans)" }}
@@ -126,75 +194,135 @@ export default function ProjectsSection() {
           />
         </div>
 
-        {/* Projects List */}
-        <div className="flex flex-col w-full mt-10">
-          {projects.map((project, index) => (
-            <div
-              key={project.title}
-              ref={(el) => {
-                projectRefs.current[index] = el;
+        {/* Tag Filter Bar */}
+        <div className="flex flex-wrap justify-center gap-2 mb-14">
+          {allTags.map((tag) => (
+            <button
+              key={tag}
+              onClick={() => {
+                setActiveFilter(tag);
+                setShowAll(false);
               }}
-              className="py-10 border-t border-white/5 last:border-b flex flex-col-reverse lg:flex-row gap-10 lg:gap-0 items-start lg:items-center justify-between group"
+              className={`text-xs font-medium px-4 py-2 rounded-full border transition-all duration-300 cursor-pointer ${
+                activeFilter === tag
+                  ? "border-white/40 bg-white/10 text-white"
+                  : "border-white/10 bg-transparent text-[#7B7B7B] hover:border-white/25 hover:text-[#a3a3a3]"
+              }`}
             >
-              {/* Left Side: Details & Tags */}
-              <div className="flex-1 lg:pr-16 flex flex-col items-start text-left w-full">
-                <div>
-                  <h3 className="text-2xl sm:text-3xl font-semibold text-white mb-4 tracking-tight">
-                    {project.title}
-                  </h3>
-
-                  {/* Tech Tags */}
-                  <div className="flex flex-wrap gap-2 mb-6">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="text-xs font-medium px-3 py-1.5 rounded-full border border-white/10 bg-[#2a2a2a]/30 text-[#a3a3a3]"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-
-                  <p className="text-[#a3a3a3] text-base leading-relaxed mb-8 max-w-2xl">
-                    {project.description}
-                  </p>
-                </div>
-
-                <a
-                  href={project.link}
-                  className="inline-flex items-center gap-2 text-sm font-semibold tracking-widest uppercase text-white hover:text-[#a3a3a3] transition-colors"
-                >
-                  View Project
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
-                  >
-                    <path d="M5 12h14"></path>
-                    <path d="M12 5l7 7-7 7"></path>
-                  </svg>
-                </a>
-              </div>
-
-              {/* Right Side: Image */}
-              <div className="relative rounded-2xl w-full lg:w-[420px] xl:w-[520px] aspect-[16/10] lg:aspect-[16/9] overflow-hidden border border-white/5 bg-[#1a1a1a] flex-shrink-0">
-                <Image
-                  src={project.image}
-                  alt={project.title}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 480px"
-                  className="project-image object-cover grayscale hover:grayscale-0 transition-all duration-[800ms] ease-in-out cursor-pointer hover:scale-105"
-                />
-              </div>
-            </div>
+              {tag}
+            </button>
           ))}
         </div>
+
+        {/* Projects List */}
+        <div className="flex flex-col w-full">
+          {visibleProjects.length === 0 ? (
+            <p className="text-center text-[#7B7B7B] py-16">No projects match this filter.</p>
+          ) : (
+            visibleProjects.map((project, index) => (
+              <div
+                key={project.title}
+                ref={(el) => {
+                  projectRefs.current[index] = el;
+                }}
+                className="py-10 border-t border-white/5 last:border-b flex flex-col-reverse lg:flex-row gap-10 lg:gap-0 items-start lg:items-center justify-between group"
+              >
+                {/* Left Side: Details & Tags */}
+                <div className="flex-1 lg:pr-16 flex flex-col items-start text-left w-full">
+                  <div>
+                    <h3 className="text-2xl sm:text-3xl font-semibold text-white mb-4 tracking-tight">
+                      {project.title}
+                    </h3>
+
+                    {/* Tech Tags */}
+                    <div className="flex flex-wrap gap-2 mb-6">
+                      {project.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          onClick={() => {
+                            setActiveFilter(tag);
+                            setShowAll(false);
+                          }}
+                          className={`text-xs font-medium px-3 py-1.5 rounded-full border cursor-pointer transition-all duration-200 ${
+                            activeFilter === tag
+                              ? "border-white/40 bg-white/10 text-white"
+                              : "border-white/10 bg-[#2a2a2a]/30 text-[#a3a3a3] hover:border-white/25 hover:text-white"
+                          }`}
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+
+                    <p className="text-[#a3a3a3] text-base leading-relaxed mb-8 max-w-2xl">
+                      {project.description}
+                    </p>
+                  </div>
+
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-sm font-semibold tracking-widest uppercase text-white hover:text-[#a3a3a3] transition-colors"
+                  >
+                    View Project
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
+                    >
+                      <path d="M5 12h14"></path>
+                      <path d="M12 5l7 7-7 7"></path>
+                    </svg>
+                  </a>
+                </div>
+
+                {/* Right Side: Image */}
+                <div className="relative rounded-2xl w-full lg:w-[420px] xl:w-[520px] aspect-[16/10] lg:aspect-[16/9] overflow-hidden border border-white/5 bg-[#1a1a1a] flex-shrink-0">
+                  <Image
+                    src={project.image}
+                    alt={project.title}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 480px"
+                    className="project-image object-cover grayscale hover:grayscale-0 transition-all duration-[800ms] ease-in-out cursor-pointer hover:scale-105"
+                  />
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+
+        {/* View More / View Less Button */}
+        {hasMore && (
+          <div className="flex justify-center mt-12 mb-4">
+            <button
+              onClick={() => setShowAll((prev) => !prev)}
+              className="group inline-flex items-center gap-3 text-sm font-semibold tracking-widest uppercase text-[#7B7B7B] border border-white/10 rounded-full px-8 py-3.5 hover:border-white/30 hover:text-white transition-all duration-300"
+            >
+              {showAll ? "View Less" : `View More (${filteredProjects.length - FEATURED_COUNT} more)`}
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className={`transition-transform duration-300 ${showAll ? "rotate-180" : "group-hover:translate-y-0.5"}`}
+              >
+                <path d="M12 5v14"></path>
+                <path d="M5 12l7 7 7-7"></path>
+              </svg>
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

@@ -77,7 +77,7 @@ export default function RootLayout({
           className="fixed inset-0 pointer-events-none z-0" 
           style={{
             backgroundImage: "radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px)",
-            backgroundSize: "24px 24px"
+            backgroundSize: "30px 30px"
           }}
         />
         <div className="relative z-10 flex flex-col flex-1">

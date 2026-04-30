@@ -62,7 +62,7 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" ref={sectionRef} className="w-full px-6 sm:px-16 lg:px-32 xl:px-48 py-24 sm:py-32">
+    <section id="contact" ref={sectionRef} className="relative z-10 w-full px-6 sm:px-16 lg:px-32 xl:px-48 py-24 sm:py-32" style={{ backgroundColor: "var(--background)" }}>
       <div className="max-w-[800px] mx-auto">
         <div className="contact-element flex flex-col items-center text-center mb-16">
           <p className="text-xs sm:text-sm tracking-[0.4em] uppercase mb-4" style={{ color: "#7B7B7B", fontFamily: "var(--font-sans)" }}>

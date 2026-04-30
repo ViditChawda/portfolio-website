@@ -92,7 +92,7 @@ export default function AboutSection() {
             <div className="relative overflow-hidden rounded-2xl border border-white/5 aspect-[4/5] sm:aspect-[3/4]">
               <Image
                 ref={imageRef}
-                src="/images/profile.png"
+                src="/images/profile.jpeg"
                 alt="Vidit Chawda"
                 fill
                 className="object-cover grayscale hover:grayscale-0 transition-all duration-[800ms] ease-in-out cursor-pointer hover:scale-105"
