@@ -37,6 +37,16 @@ const talks = [
     date: "2025",
     image: "/images/community/talk-3.png",
   },
+  {
+    id: 4,
+    title: "OOPS in CPP",
+    event: "College Event",
+    org: "G.H. Raisoni College of Engineering (GHRCE)",
+    description:
+      "Conducted an interactive session on Object-Oriented Programming (OOP) in C++. Taught core concepts including constructors, types of constructors, and destructors to the junior students.",
+    date: "2026",
+    image: "/images/community/talk-4.jpg",
+  },
 ];
 
 export default function CommunitySection() {
