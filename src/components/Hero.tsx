@@ -1,98 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
-
-const funkyFonts = [
-  'Impact, fantasy',
-  '"Comic Sans MS", cursive',
-  '"Brush Script MT", cursive',
-  'Papyrus, fantasy',
-  'Copperplate, fantasy',
-  '"Courier New", monospace',
-  'Rockwell, serif',
-  'Blippo, fantasy',
-  'Stencil Std, fantasy',
-  'Marker Felt, fantasy',
-  'Trattatello, fantasy'
-];
-
-const AntiGravityLetter = ({ children }: { children: string }) => {
-  const letterRef = useRef<HTMLSpanElement>(null);
-  const cloneRef = useRef<HTMLSpanElement | null>(null);
-
-  const handleMouseEnter = () => {
-    if (children === " ") return;
-
-    const letter = letterRef.current;
-    if (!letter) return;
-
-    const rect = letter.getBoundingClientRect();
-    
-    // Create clone
-    const clone = document.createElement('span');
-    clone.innerText = children;
-    clone.style.position = 'fixed';
-    clone.style.left = `${rect.left}px`;
-    clone.style.top = `${rect.top}px`;
-    clone.style.fontSize = window.getComputedStyle(letter).fontSize;
-    clone.style.fontWeight = window.getComputedStyle(letter).fontWeight;
-    clone.style.lineHeight = window.getComputedStyle(letter).lineHeight;
-    // Don't set a random color, it will inherit/default to white as needed, or we explicitly copy original color
-    clone.style.color = window.getComputedStyle(letter).color;
-    clone.style.pointerEvents = 'none';
-    clone.style.zIndex = '100';
-    clone.style.display = 'inline-block';
-    clone.style.fontFamily = funkyFonts[Math.floor(Math.random() * funkyFonts.length)];
-    
-    // Add a slight pop effect
-    clone.style.transform = `scale(1.15) rotate(${(Math.random() - 0.5) * 15}deg)`;
-    clone.style.transition = "all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275)";
-    clone.style.transformOrigin = "center center";
-
-    document.body.appendChild(clone);
-    cloneRef.current = clone;
-
-    // Hide original letter
-    letter.style.opacity = '0';
-  };
-
-  const handleMouseLeave = () => {
-    const letter = letterRef.current;
-    const clone = cloneRef.current;
-    
-    if (clone) {
-      // Small exit animation before removing
-      clone.style.transform = "scale(1) rotate(0deg)";
-      clone.style.opacity = "0";
-      setTimeout(() => {
-        clone.remove();
-      }, 200);
-      cloneRef.current = null;
-    }
-    if (letter) {
-      letter.style.opacity = '1';
-    }
-  };
-
-  // Clean up on unmount
-  useEffect(() => {
-    return () => {
-      if (cloneRef.current) cloneRef.current.remove();
-    };
-  }, []);
-
-  return (
-    <span 
-      ref={letterRef} 
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-      className="inline-block cursor-crosshair transition-opacity duration-200"
-    >
-      {children}
-    </span>
-  );
-};
 
 export default function Hero() {
   const containerRef = useRef<HTMLElement>(null);
@@ -136,8 +45,6 @@ export default function Hero() {
 
     return () => ctx.revert();
   }, []);
-
-  const nameText = "VIDIT CHAWDA";
 
   return (
     <section
@@ -187,13 +94,9 @@ export default function Hero() {
               marginLeft: "-0.02em" 
             }}
           >
-            <span className="block sm:inline">
-              {"Vidit".split("").map((l, i) => <AntiGravityLetter key={`v-${i}`}>{l}</AntiGravityLetter>)}
-            </span>
+            <span className="block sm:inline">Vidit</span>
             <span className="hidden sm:inline"> </span>
-            <span className="block sm:inline">
-              {"Chawda".split("").map((l, i) => <AntiGravityLetter key={`c-${i}`}>{l}</AntiGravityLetter>)}
-            </span>
+            <span className="block sm:inline">Chawda</span>
           </h1>
 
           {/* Squiggly line below (Mobile Only) */}
