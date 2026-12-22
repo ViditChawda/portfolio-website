@@ -153,3 +153,11 @@
   .talk-text[data-active="true"] > :nth-child(4) { transition-delay: 0.21s; }
   .talk-text[data-active="true"] > :nth-child(5) { transition-delay: 0.28s; }
 }
+
+/* Projects: cards pin under the navbar and stack (keep in sync with STACK_QUERY) */
+@media (min-width: 1024px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
+  .project-stack {
+    position: sticky;
+    top: calc(104px + var(--stack-offset));
+  }
+}
