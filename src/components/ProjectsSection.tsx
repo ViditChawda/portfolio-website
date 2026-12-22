@@ -17,6 +17,14 @@ interface Project {
 
 const projects: Project[] = [
   {
+    title: "DocChat",
+    description:
+      "A RAG application for chatting with PDFs, Word, and text files. Every answer is built only from the user's own documents, with numbered citations that open the exact passage and highlight it on the original PDF page. Combines pgvector semantic search with keyword search, streams answers from an LLM on Groq, and declines to answer when nothing relevant is found. Containerised with Docker and deployed on AWS EC2.",
+    tags: ["RAG", "LLM", "Next.js", "TypeScript", "Express", "PostgreSQL", "pgvector", "Prisma", "Docker", "AWS EC2", "DevOps"],
+    image: "/images/chat-with-documents.png",
+    link: "https://184-197-46-203.sslip.io",
+  },
+  {
     title: "TrackMyCare.com",
     description:
       "A secure healthcare platform that centralises all medical reports from various clinics and hospitals in one place. Patients can manage, store, and share specific reports with doctors in just a few clicks — with Algolia powering instant search across records, Cloudinary for medical image delivery, SendGrid for email notifications, and Firebase Authentication for industry-standard security.",
