@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { revealHeading, withMotion } from "@/lib/motion";
+import { DURATION, EASE, onEnter, revealHeading, withMotion } from "@/lib/motion";
 
 const talks = [
   {
@@ -52,7 +52,9 @@ export default function CommunitySection() {
   const sectionRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLDivElement>(null);
   const contentBlockRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const progressRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const imageRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const previousIndex = useRef(0);
   const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
@@ -64,6 +66,10 @@ export default function CommunitySection() {
           trigger: block,
           start: "top center",
           end: "bottom center",
+          // Fill this talk's segment of the progress bar
+          onUpdate: (self) => {
+            gsap.set(progressRefs.current[index], { scaleX: self.progress });
+          },
           onToggle: (self) => {
             if (self.isActive) {
               setActiveIndex(index);
@@ -73,7 +79,24 @@ export default function CommunitySection() {
       });
     }, sectionRef);
 
-    const stopMotion = withMotion(sectionRef.current, () => revealHeading(titleRef.current));
+    const stopMotion = withMotion(sectionRef.current, () => {
+      revealHeading(titleRef.current);
+
+      // Small screens: each photo wipes open as it scrolls in
+      gsap.utils.toArray<HTMLElement>(".talk-photo").forEach((photo) => {
+        gsap
+          .timeline({
+            defaults: { ease: EASE, duration: DURATION + 0.2 },
+            scrollTrigger: onEnter(photo.parentElement),
+          })
+          .fromTo(
+            photo,
+            { clipPath: "inset(100% 0% 0% 0% round 16px)" },
+            { clipPath: "inset(0% 0% 0% 0% round 16px)" }
+          )
+          .fromTo(photo.querySelector("img"), { scale: 1.15 }, { scale: 1 }, 0);
+      });
+    });
 
     return () => {
       stopMotion();
@@ -81,21 +104,33 @@ export default function CommunitySection() {
     };
   }, []);
 
-  // Smooth Cross-Fade Animation
+  // The new photo wipes over the old one, following the scroll direction
   useEffect(() => {
-    imageRefs.current.forEach((img, index) => {
-      if (!img) return;
-      const isActive = index === activeIndex;
+    const previous = previousIndex.current;
+    previousIndex.current = activeIndex;
+    const incoming = imageRefs.current[activeIndex];
+    const outgoing = imageRefs.current[previous];
+    if (!incoming) return;
 
-      gsap.to(img, {
-        opacity: isActive ? 1 : 0,
-        scale: isActive ? 1 : 0.95,
-        filter: isActive ? "grayscale(0)" : "grayscale(1)",
-        duration: 0.8,
-        ease: "power2.inOut",
-        overwrite: true
-      });
-    });
+    const photos = imageRefs.current.map((frame) => frame?.querySelector("img") ?? null);
+    gsap.killTweensOf([...imageRefs.current, ...photos]);
+    gsap.set(imageRefs.current, { autoAlpha: 0, zIndex: 0, clipPath: "inset(0% 0% 0% 0%)" });
+    gsap.set(photos, { scale: 1, yPercent: 0 });
+    gsap.set(incoming, { autoAlpha: 1, zIndex: 2 });
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion || !outgoing || previous === activeIndex) return;
+
+    const down = activeIndex > previous;
+    const timing = { duration: 0.9, ease: "power3.inOut" };
+    gsap.set(outgoing, { autoAlpha: 1, zIndex: 1 });
+    gsap.fromTo(
+      incoming,
+      { clipPath: down ? "inset(100% 0% 0% 0%)" : "inset(0% 0% 100% 0%)" },
+      { clipPath: "inset(0% 0% 0% 0%)", ...timing }
+    );
+    gsap.fromTo(photos[activeIndex], { scale: 1.2 }, { scale: 1, ...timing, duration: 1.2 });
+    gsap.to(photos[previous], { yPercent: down ? -12 : 12, ...timing });
   }, [activeIndex]);
 
   return (
@@ -120,18 +155,15 @@ export default function CommunitySection() {
               >
                 {/* Mobile Image */}
                 <div className="lg:hidden mb-10">
-                  <div className="rounded-2xl overflow-hidden border border-white/10 bg-[#1a1a1a] aspect-[16/10]">
+                  <div className="talk-photo rounded-2xl overflow-hidden border border-white/10 bg-[#1a1a1a] aspect-[16/10]">
                     <img src={talk.image} alt={talk.title} className="w-full h-full object-cover" />
                   </div>
                 </div>
 
                 {/* Text Block */}
-                <div 
-                  className="transition-all duration-700 pt-8" 
-                  style={{ 
-                    opacity: activeIndex === index ? 1 : 0.15,
-                    transform: `translateX(${activeIndex === index ? '0' : '-10px'})`
-                  }}
+                <div
+                  data-active={activeIndex === index}
+                  className="talk-text w-full pt-8"
                 >
                   <span className="text-xs tracking-[0.3em] uppercase text-[#7B7B7B] block mb-5">{talk.date} — {talk.org}</span>
                   <h3 className="text-3xl lg:text-4xl font-semibold text-white mb-4">{talk.title}</h3>
@@ -147,7 +179,7 @@ export default function CommunitySection() {
           </div>
 
           {/* Right Column: Simple Fixed/Sticky Image Container */}
-          <div className="hidden lg:flex w-[560px] h-screen items-start justify-end flex-shrink-0 sticky top-0 pt-28">
+          <div className="hidden lg:flex w-[560px] h-screen flex-col items-end flex-shrink-0 sticky top-0 pt-28">
             <div className="relative w-[500px] h-[400px] overflow-hidden border border-white/10 bg-[#1a1a1a] rounded-xl">
               {talks.map((talk, index) => (
                 <div
@@ -157,6 +189,19 @@ export default function CommunitySection() {
                 >
                   <img src={talk.image} alt={talk.title} className="w-full h-full object-cover" />
                 </div>
+              ))}
+            </div>
+
+            {/* Progress through the talks */}
+            <div aria-hidden className="mt-5 flex w-[500px] gap-2">
+              {talks.map((talk, index) => (
+                <span key={talk.id} className="h-0.5 flex-1 overflow-hidden rounded-full bg-white/10">
+                  <span
+                    ref={(el) => { progressRefs.current[index] = el; }}
+                    className="block h-full origin-left bg-white/60"
+                    style={{ transform: "scaleX(0)" }}
+                  />
+                </span>
               ))}
             </div>
           </div>
