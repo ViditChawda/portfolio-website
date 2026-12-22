@@ -12,10 +12,18 @@ interface Project {
   description: string;
   tags: string[];
   image: string;
-  link: string;
+  link?: string;
 }
 
 const projects: Project[] = [
+  {
+    title: "DocChat",
+    description:
+      "A RAG application for chatting with PDFs, Word, and text files. Every answer is built only from the user's own documents, with numbered citations that open the exact passage and highlight it on the original PDF page. Combines pgvector semantic search with keyword search, streams answers from an LLM on Groq, and declines to answer when nothing relevant is found. Containerised with Docker and deployed on AWS EC2.",
+    tags: ["RAG", "LLM", "Next.js", "TypeScript", "Express", "PostgreSQL", "pgvector", "Prisma", "Docker", "AWS EC2", "DevOps"],
+    image: "/images/chat-with-documents.png",
+    link: "https://184-197-46-203.sslip.io",
+  },
   {
     title: "TrackMyCare.com",
     description:
@@ -36,7 +44,7 @@ const projects: Project[] = [
     title: "Sportqo.com",
     description:
       "A robust sports events platform built for the Slovakian market, featuring dedicated modules for Partners, Customers, and comprehensive Admin oversight. Engineered the 'QO Pass'—a Stripe-powered subscription system with automated webhook handling and Firebase Cloud Functions to grant members exclusive access and automated discounts.",
-    tags: ["TypeScript", "React.js", "Firebase", "Stripe", "Firestore"],
+    tags: ["TypeScript", "React", "Firebase", "Stripe", "Firestore"],
     image: "/images/sportqo.png",
     link: "https://sportqo.com",
   },
@@ -52,7 +60,7 @@ const projects: Project[] = [
     title: "TheRecipeGenie.com",
     description:
       "An AI-powered culinary application that generates custom recipes and companion AI images based on users' on-hand ingredients. Features a highly polished, accessible UI built with shadcn/ui and a multi-tier Stripe subscription model (monthly/yearly) for premium access.",
-    tags: ["TypeScript", "Tailwind CSS", "shadcn/ui", "Stripe", "AI Generation"],
+    tags: ["TypeScript", "Tailwind CSS", "shadcn/ui", "Stripe", "LLM", "AI Generation"],
     image: "/images/recipe-genie.png",
     link: "https://therecipegenie.com",
   },
@@ -70,13 +78,12 @@ const projects: Project[] = [
       "Landing page and registration platform for HackNagpur 2.0 — Central India's largest community-led hackathon, bringing together 200+ curated developers for 24 hours of innovation. Features a live countdown timer, registration flow, sponsor showcase, and prize details, all backed by Firebase and served with Cloudinary CDN.",
     tags: ["Next.js", "Tailwind CSS", "Firebase", "Cloudinary"],
     image: "/images/hacknagpur.png",
-    link: "#",
   },
   {
     title: "URL Shortener",
     description:
       "A personal practice project exploring backend systems and cloud infrastructure. Built a production-grade URL shortener with AWS RDS (PostgreSQL) as the primary database, Redis for high-performance caching of frequently accessed short links, and deployed on an AWS EC2 instance — demonstrating real-world knowledge of distributed systems and caching strategies.",
-    tags: ["AWS EC2", "AWS RDS", "Redis", "PostgreSQL", "Vercel"],
+    tags: ["AWS EC2", "AWS RDS", "Redis", "PostgreSQL", "DevOps", "Vercel"],
     image: "/images/url-shortener.png",
     link: "https://url-shortner-blond-nine.vercel.app/",
   },
@@ -259,28 +266,30 @@ export default function ProjectsSection() {
                     </p>
                   </div>
 
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-sm font-semibold tracking-widest uppercase text-white hover:text-[#a3a3a3] transition-colors"
-                  >
-                    View Project
-                    <svg
-                      width="14"
-                      height="14"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
+                  {project.link && (
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-sm font-semibold tracking-widest uppercase text-white hover:text-[#a3a3a3] transition-colors"
                     >
-                      <path d="M5 12h14"></path>
-                      <path d="M12 5l7 7-7 7"></path>
-                    </svg>
-                  </a>
+                      View Project
+                      <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
+                      >
+                        <path d="M5 12h14"></path>
+                        <path d="M12 5l7 7-7 7"></path>
+                      </svg>
+                    </a>
+                  )}
                 </div>
 
                 {/* Right Side: Image */}

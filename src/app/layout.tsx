@@ -34,20 +34,11 @@ export const metadata: Metadata = {
     title: "Vidit Chawda | Software Developer",
     description: "Portfolio of Vidit Chawda — a passionate software developer crafting modern, performant web experiences.",
     siteName: "Vidit Chawda Portfolio",
-    images: [
-      {
-        url: "/og-image.png", // Assuming user adds this file in public folder later
-        width: 1200,
-        height: 630,
-        alt: "Vidit Chawda Portfolio",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Vidit Chawda | Software Developer",
     description: "Portfolio of Vidit Chawda — a passionate software developer crafting modern, performant web experiences.",
-    images: ["/og-image.png"],
   },
   robots: {
     index: true,

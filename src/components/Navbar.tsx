@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
 
 const CubeLink = ({ href, children }: { href: string; children: React.ReactNode }) => {
   return (
@@ -47,6 +46,7 @@ export default function Navbar() {
           <div className="w-px h-4 bg-white/20 hidden sm:block" />
           <div className="hidden sm:flex items-center gap-6">
             <CubeLink href="#work">Projects</CubeLink>
+            <CubeLink href="#achievements">Awards</CubeLink>
             <CubeLink href="#about">About</CubeLink>
             <CubeLink href="#contact">Contact</CubeLink>
           </div>

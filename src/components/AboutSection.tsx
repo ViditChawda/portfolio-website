@@ -80,10 +80,10 @@ export default function AboutSection() {
           {/* Left Side: Details */}
           <div className="order-2 md:order-1 flex flex-col gap-6 text-base sm:text-lg lg:text-xl leading-relaxed text-[#a3a3a3]">
             <p>
-              Hello! I'm Vidit Chawda, a passionate software developer dedicated to building exceptional digital experiences. I specialize in bridging the gap between elegant design and robust engineering, ensuring every product is both beautiful and functional.
+              Hello! I&apos;m Vidit Chawda, a passionate software developer dedicated to building exceptional digital experiences. I specialize in bridging the gap between elegant design and robust engineering, ensuring every product is both beautiful and functional.
             </p>
             <p>
-              My journey in tech is driven by an endless curiosity. Whether I'm exploring new design trends or optimizing performance bottlenecks, I believe in writing code that not only works flawlessly but also tells a compelling story.
+              My journey in tech is driven by an endless curiosity. Whether I&apos;m exploring new design trends or optimizing performance bottlenecks, I believe in writing code that not only works flawlessly but also tells a compelling story.
             </p>
           </div>
 
