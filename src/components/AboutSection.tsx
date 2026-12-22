@@ -4,33 +4,16 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
+import { DURATION, EASE, onEnter, revealHeading, withMotion } from "@/lib/motion";
 
 export default function AboutSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const headingRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
-    // Optional GSAP animations for the about section
     const ctx = gsap.context(() => {
-      // Fade in the whole section
-      gsap.fromTo(
-        sectionRef.current,
-        { opacity: 0, y: 30 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 1,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 80%",
-            toggleActions: "play none none reverse",
-          },
-        }
-      );
-
       // Trigger image color when in the center of the viewport (all devices)
       ScrollTrigger.create({
         trigger: imageRef.current,
@@ -43,7 +26,32 @@ export default function AboutSection() {
       });
     }, sectionRef);
 
-    return () => ctx.revert();
+    const stopMotion = withMotion(sectionRef.current, () => {
+      revealHeading(headingRef.current);
+
+      // Photo wipes open from the bottom while the paragraphs step in
+      gsap
+        .timeline({
+          defaults: { ease: EASE, duration: DURATION },
+          scrollTrigger: onEnter(contentRef.current, "top 75%"),
+        })
+        .fromTo(
+          ".about-photo",
+          { clipPath: "inset(100% 0% 0% 0% round 16px)" },
+          { clipPath: "inset(0% 0% 0% 0% round 16px)", duration: 1.1 }
+        )
+        .fromTo(
+          ".about-text > p",
+          { y: 24, opacity: 0 },
+          { y: 0, opacity: 1, stagger: 0.15 },
+          0.2
+        );
+    });
+
+    return () => {
+      stopMotion();
+      ctx.revert();
+    };
   }, []);
 
   return (
@@ -54,7 +62,7 @@ export default function AboutSection() {
     >
       <div className="max-w-[1600px] mx-auto">
         {/* Title */}
-        <div className="mb-16 flex flex-col items-center text-center">
+        <div ref={headingRef} className="mb-16 flex flex-col items-center text-center">
           <p
             className="text-xs sm:text-sm tracking-[0.4em] uppercase mb-4"
             style={{ color: "#7B7B7B" }}
@@ -76,9 +84,9 @@ export default function AboutSection() {
           />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+        <div ref={contentRef} className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
           {/* Left Side: Details */}
-          <div className="order-2 md:order-1 flex flex-col gap-6 text-base sm:text-lg lg:text-xl leading-relaxed text-[#a3a3a3]">
+          <div className="about-text order-2 md:order-1 flex flex-col gap-6 text-base sm:text-lg lg:text-xl leading-relaxed text-[#a3a3a3]">
             <p>
               Hello! I&apos;m Vidit Chawda, a passionate software developer dedicated to building exceptional digital experiences. I specialize in bridging the gap between elegant design and robust engineering, ensuring every product is both beautiful and functional.
             </p>
@@ -89,7 +97,7 @@ export default function AboutSection() {
 
           {/* Right Side: Image */}
           <div className="order-1 md:order-2 relative w-full max-w-[260px] sm:max-w-xs mx-auto md:ml-auto md:mr-0 group">
-            <div className="relative overflow-hidden rounded-2xl border border-white/5 aspect-[4/5] sm:aspect-[3/4]">
+            <div className="about-photo relative overflow-hidden rounded-2xl border border-white/5 aspect-[4/5] sm:aspect-[3/4]">
               <Image
                 ref={imageRef}
                 src="/images/profile.jpeg"

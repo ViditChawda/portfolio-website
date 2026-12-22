@@ -2,9 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
+import { EASE, onEnter, revealHeading, withMotion } from "@/lib/motion";
 
 interface Tool {
   name: string;
@@ -314,47 +312,23 @@ export default function ToolsMarquee() {
   const gridRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Title animation
+    return withMotion(sectionRef.current, () => {
+      revealHeading(titleRef.current);
+
+      // Cards scale up in a ripple from the middle of the grid
       gsap.fromTo(
-        titleRef.current,
-        { y: 50, opacity: 0 },
+        ".tool-card",
+        { scale: 0.85, opacity: 0 },
         {
-          y: 0,
+          scale: 1,
           opacity: 1,
-          duration: 0.9,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 80%",
-            toggleActions: "play none none reverse",
-          },
+          duration: 0.6,
+          ease: EASE,
+          stagger: { amount: 0.6, from: "center", grid: "auto" },
+          scrollTrigger: onEnter(gridRef.current),
         }
       );
-
-      // Grid cards stagger in
-      const cards = gridRef.current?.querySelectorAll(".tool-card");
-      if (cards) {
-        gsap.fromTo(
-          cards,
-          { y: 40, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.6,
-            ease: "power3.out",
-            stagger: 0.04,
-            scrollTrigger: {
-              trigger: gridRef.current,
-              start: "top 85%",
-              toggleActions: "play none none reverse",
-            },
-          }
-        );
-      }
-    }, sectionRef);
-
-    return () => ctx.revert();
+    });
   }, []);
 
   return (

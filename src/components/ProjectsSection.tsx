@@ -4,8 +4,7 @@ import { useEffect, useRef, useState, useMemo } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
+import { DURATION, EASE, onEnter, revealHeading, withMotion } from "@/lib/motion";
 
 interface Project {
   title: string;
@@ -123,30 +122,35 @@ export default function ProjectsSection() {
   const hasMore = activeFilter === "All" && filteredProjects.length > FEATURED_COUNT;
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        titleRef.current,
-        { y: 50, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.9,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 80%",
-            toggleActions: "play none none reverse",
-          },
-        }
-      );
-    }, sectionRef);
-
-    return () => ctx.revert();
+    return withMotion(sectionRef.current, () => revealHeading(titleRef.current));
   }, []);
 
   // Re-register scroll triggers whenever visible projects change
   useEffect(() => {
     const triggers: ScrollTrigger[] = [];
+
+    // Screenshot wipes in from the right while the details slide in to meet it
+    const stopMotion = withMotion(sectionRef.current, () => {
+      projectRefs.current.forEach((row) => {
+        if (!row) return;
+        gsap
+          .timeline({
+            defaults: { ease: EASE, duration: DURATION },
+            scrollTrigger: onEnter(row),
+          })
+          .fromTo(
+            row.querySelector(".project-frame"),
+            { clipPath: "inset(0% 0% 0% 100% round 16px)" },
+            { clipPath: "inset(0% 0% 0% 0% round 16px)", duration: 1 }
+          )
+          .fromTo(
+            row.querySelector(".project-details"),
+            { x: -20, opacity: 0 },
+            { x: 0, opacity: 1 },
+            0.1
+          );
+      });
+    });
 
     // Small delay to let the DOM settle before measuring positions
     const timeout = setTimeout(() => {
@@ -174,6 +178,7 @@ export default function ProjectsSection() {
 
     return () => {
       clearTimeout(timeout);
+      stopMotion();
       triggers.forEach((t) => t.kill());
     };
   }, [visibleProjects]);
@@ -242,7 +247,7 @@ export default function ProjectsSection() {
                 className="py-10 border-t border-white/5 last:border-b flex flex-col-reverse lg:flex-row gap-10 lg:gap-0 items-start lg:items-center justify-between group"
               >
                 {/* Left Side: Details & Tags */}
-                <div className="flex-1 lg:pr-16 flex flex-col items-start text-left w-full">
+                <div className="project-details flex-1 lg:pr-16 flex flex-col items-start text-left w-full">
                   <div>
                     <h3 className="text-2xl sm:text-3xl font-semibold text-white mb-4 tracking-tight">
                       {project.title}
@@ -300,7 +305,7 @@ export default function ProjectsSection() {
                 </div>
 
                 {/* Right Side: Image */}
-                <div className="relative rounded-2xl w-full lg:w-[420px] xl:w-[520px] aspect-[16/10] lg:aspect-[16/9] overflow-hidden border border-white/5 bg-[#1a1a1a] flex-shrink-0">
+                <div className="project-frame relative rounded-2xl w-full lg:w-[420px] xl:w-[520px] aspect-[16/10] lg:aspect-[16/9] overflow-hidden border border-white/5 bg-[#1a1a1a] flex-shrink-0">
                   {project.image ? (
                     <Image
                       src={project.image}

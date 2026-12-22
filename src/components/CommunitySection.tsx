@@ -3,8 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
+import { revealHeading, withMotion } from "@/lib/motion";
 
 const talks = [
   {
@@ -58,20 +57,7 @@ export default function CommunitySection() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // 1. Title Animation
-      gsap.fromTo(titleRef.current, 
-        { y: 30, opacity: 0 },
-        {
-          y: 0, opacity: 1,
-          scrollTrigger: {
-            trigger: titleRef.current,
-            start: "top 90%",
-            toggleActions: "play none none reverse",
-          }
-        }
-      );
-
-      // 2. Scroll Logic: Track which text block is in the center
+      // Scroll Logic: Track which text block is in the center
       contentBlockRefs.current.forEach((block, index) => {
         if (!block) return;
         ScrollTrigger.create({
@@ -87,10 +73,15 @@ export default function CommunitySection() {
       });
     }, sectionRef);
 
-    return () => ctx.revert();
+    const stopMotion = withMotion(sectionRef.current, () => revealHeading(titleRef.current));
+
+    return () => {
+      stopMotion();
+      ctx.revert();
+    };
   }, []);
 
-  // 3. Smooth Cross-Fade Animation
+  // Smooth Cross-Fade Animation
   useEffect(() => {
     imageRefs.current.forEach((img, index) => {
       if (!img) return;

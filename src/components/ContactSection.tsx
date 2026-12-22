@@ -2,37 +2,36 @@
 
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { DURATION, EASE, onEnter, revealHeading, withMotion } from "@/lib/motion";
 
 export default function ContactSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const headingRef = useRef<HTMLDivElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
   
   const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
 
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
+    return withMotion(sectionRef.current, () => {
+      revealHeading(headingRef.current);
 
-    const ctx = gsap.context(() => {
+      // Fields unfold left to right, one after another
       gsap.fromTo(
         ".contact-element",
-        { opacity: 0, y: 30 },
+        { clipPath: "inset(0% 100% 0% 0%)", opacity: 0 },
         {
+          clipPath: "inset(0% 0% 0% 0%)",
           opacity: 1,
-          y: 0,
-          duration: 1,
-          stagger: 0.15,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 80%",
-          },
+          duration: DURATION,
+          ease: EASE,
+          stagger: 0.1,
+          clearProps: "clipPath",
+          scrollTrigger: onEnter(formRef.current),
         }
       );
-    }, sectionRef);
-
-    return () => ctx.revert();
+    });
   }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -64,7 +63,7 @@ export default function ContactSection() {
   return (
     <section id="contact" ref={sectionRef} className="relative z-10 w-full px-6 sm:px-16 lg:px-32 xl:px-48 py-24 sm:py-32" style={{ backgroundColor: "var(--background)" }}>
       <div className="max-w-[800px] mx-auto">
-        <div className="contact-element flex flex-col items-center text-center mb-16">
+        <div ref={headingRef} className="flex flex-col items-center text-center mb-16">
           <p className="text-xs sm:text-sm tracking-[0.4em] uppercase mb-4" style={{ color: "#7B7B7B", fontFamily: "var(--font-sans)" }}>
             Get In Touch
           </p>
@@ -74,7 +73,7 @@ export default function ContactSection() {
           <div className="w-10 h-px" style={{ background: "linear-gradient(90deg, transparent, rgba(248,248,248,0.3), transparent)" }} />
         </div>
 
-        <form onSubmit={handleSubmit} className="w-full flex flex-col gap-6">
+        <form ref={formRef} onSubmit={handleSubmit} className="w-full flex flex-col gap-6">
           <div className="flex flex-col sm:flex-row gap-6">
             <input
               type="text"
@@ -82,7 +81,7 @@ export default function ContactSection() {
               placeholder="Name"
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              className="contact-element w-full bg-[#2a2a2a] border border-white/10 text-white px-6 py-4 focus:outline-none focus:border-white/40 transition-all rounded-none placeholder:text-[#555]"
+              className="contact-element w-full bg-[#2a2a2a] border border-white/10 text-white px-6 py-4 focus:outline-none focus:border-white/40 transition-colors rounded-none placeholder:text-[#555]"
             />
             <input
               type="email"
@@ -90,7 +89,7 @@ export default function ContactSection() {
               placeholder="Email"
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              className="contact-element w-full bg-[#2a2a2a] border border-white/10 text-white px-6 py-4 focus:outline-none focus:border-white/40 transition-all rounded-none placeholder:text-[#555]"
+              className="contact-element w-full bg-[#2a2a2a] border border-white/10 text-white px-6 py-4 focus:outline-none focus:border-white/40 transition-colors rounded-none placeholder:text-[#555]"
             />
           </div>
           <input
@@ -99,7 +98,7 @@ export default function ContactSection() {
             placeholder="Subject"
             value={formData.subject}
             onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-            className="contact-element w-full bg-[#2a2a2a] border border-white/10 text-white px-6 py-4 focus:outline-none focus:border-white/40 transition-all rounded-none placeholder:text-[#555]"
+            className="contact-element w-full bg-[#2a2a2a] border border-white/10 text-white px-6 py-4 focus:outline-none focus:border-white/40 transition-colors rounded-none placeholder:text-[#555]"
           />
           <textarea
             required
@@ -107,7 +106,7 @@ export default function ContactSection() {
             rows={6}
             value={formData.message}
             onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-            className="contact-element w-full bg-[#2a2a2a] border border-white/10 text-white px-6 py-4 focus:outline-none focus:border-white/40 transition-all resize-none rounded-none placeholder:text-[#555]"
+            className="contact-element w-full bg-[#2a2a2a] border border-white/10 text-white px-6 py-4 focus:outline-none focus:border-white/40 transition-colors resize-none rounded-none placeholder:text-[#555]"
           ></textarea>
 
           <button

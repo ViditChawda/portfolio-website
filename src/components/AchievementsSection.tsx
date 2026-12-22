@@ -3,9 +3,7 @@
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
+import { DURATION, EASE, onEnter, revealHeading, withMotion } from "@/lib/motion";
 
 const CERTIFICATE = "/images/achievements/sih-2022-winner.png";
 
@@ -26,29 +24,45 @@ const otherAchievements = [
 
 export default function AchievementsSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const headingRef = useRef<HTMLDivElement>(null);
+  const certificateRef = useRef<HTMLDivElement>(null);
+  const itemsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>(".achievement-element").forEach((el) => {
-        gsap.fromTo(
-          el,
-          { y: 40, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.9,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: el,
-              start: "top 85%",
-              toggleActions: "play none none reverse",
-            },
-          }
-        );
-      });
-    }, sectionRef);
+    return withMotion(sectionRef.current, () => {
+      revealHeading(headingRef.current);
 
-    return () => ctx.revert();
+      // Certificate settles flat from a slight backward tilt
+      gsap
+        .timeline({
+          defaults: { ease: EASE, duration: DURATION },
+          scrollTrigger: onEnter(certificateRef.current, "top 75%"),
+        })
+        .fromTo(
+          ".certificate",
+          { rotateX: 18, scale: 0.94, opacity: 0, transformPerspective: 900 },
+          { rotateX: 0, scale: 1, opacity: 1, duration: 1.1 }
+        )
+        .fromTo(
+          ".certificate-text > *",
+          { y: 24, opacity: 0 },
+          { y: 0, opacity: 1, stagger: 0.1 },
+          0.3
+        );
+
+      gsap.fromTo(
+        ".achievement-item",
+        { y: 24, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: DURATION,
+          ease: EASE,
+          stagger: 0.15,
+          scrollTrigger: onEnter(itemsRef.current, "top 85%"),
+        }
+      );
+    });
   }, []);
 
   return (
@@ -58,7 +72,7 @@ export default function AchievementsSection() {
       className="relative w-full pt-32 px-6 sm:px-16 lg:px-32 xl:px-48"
     >
       <div className="max-w-[1600px] mx-auto">
-        <div className="achievement-element mb-14 flex flex-col items-center text-center">
+        <div ref={headingRef} className="mb-14 flex flex-col items-center text-center">
           <p className="text-xs sm:text-sm tracking-[0.4em] uppercase mb-4 text-[#7B7B7B]">
             Honors & Awards
           </p>
@@ -69,13 +83,13 @@ export default function AchievementsSection() {
         </div>
 
         {/* SIH 2022 win with certificate */}
-        <div className="achievement-element flex flex-col lg:flex-row gap-10 lg:gap-16 lg:items-center py-10 border-t border-white/5">
+        <div ref={certificateRef} className="flex flex-col lg:flex-row gap-10 lg:gap-16 lg:items-center py-10 border-t border-white/5">
           <a
             href={CERTIFICATE}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Open the Smart India Hackathon 2022 winner certificate"
-            className="block w-full lg:w-[55%] flex-shrink-0 rounded-2xl overflow-hidden border border-white/10 hover:border-white/30 transition-colors"
+            className="certificate block w-full lg:w-[55%] flex-shrink-0 rounded-2xl overflow-hidden border border-white/10 hover:border-white/30 transition-colors"
           >
             <Image
               src={CERTIFICATE}
@@ -87,7 +101,7 @@ export default function AchievementsSection() {
             />
           </a>
 
-          <div className="flex-1">
+          <div className="certificate-text flex-1">
             <p className="text-sm font-medium text-[#a3a3a3] mb-3">Winner, August 2022</p>
             <h3 className="text-2xl sm:text-3xl font-semibold text-white mb-4 tracking-tight">
               Smart India Hackathon 2022
@@ -100,9 +114,9 @@ export default function AchievementsSection() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 py-10 border-y border-white/5">
+        <div ref={itemsRef} className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 py-10 border-y border-white/5">
           {otherAchievements.map((item) => (
-            <div key={item.title} className="achievement-element">
+            <div key={item.title} className="achievement-item">
               <p className="text-sm font-medium text-[#a3a3a3] mb-3">{item.result}</p>
               <h3 className="text-xl sm:text-2xl font-semibold text-white mb-3 tracking-tight">
                 {item.title}
