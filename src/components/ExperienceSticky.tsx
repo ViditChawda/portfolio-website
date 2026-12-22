@@ -8,58 +8,59 @@ gsap.registerPlugin(ScrollTrigger);
 
 const experiences = [
   {
-    id: "flexxited-dev",
-    role: "Software Developer",
+    id: "flexxited-engineer",
+    role: "Software Engineer",
     company: "Flexxited",
-    period: "Jun 2024 – Present",
-    location: "Bengaluru, India / Remote",
+    period: "Jul 2024 – Present",
+    location: "Bengaluru / Remote",
     points: [
-      "Integrated payment gateways (Razorpay and Stripe) across multiple client projects, including recurring subscription billing with webhook-based order lifecycle management.",
-      "Built and maintained transactional email and notification pipelines using SendGrid, Twilio, and Resend for production applications.",
-      "Implemented Algolia-powered search with filtering, sorting, and pagination for client-facing applications with large product catalogues.",
-      "Managed cloud media delivery via Cloudinary CDN and deployed applications on AWS infrastructure.",
-      "Set up CI/CD pipelines using GitHub Actions for automated testing and deployment across client projects."
-    ]
+      "Owned 20+ client products end to end: requirements gathering, system design, database data modelling, serverless architecture and final production delivery.",
+      "Managed Firebase backend operations (Firestore, Firebase Auth, Cloud Functions, Cloud Storage), enforcing strict role-based access control (RBAC) and security rules.",
+      "Integrated Stripe and Razorpay payment gateways handling recurring subscription billing models and webhook-driven order lifecycle management.",
+      "Configured Redis caching layers for high-frequency database read operations to reduce server load and improve API response times.",
+      "Integrated Algolia and Typesense search with real-time filtering, multi-attribute sorting and paginated API responses for large product catalogues.",
+      "Engineered a real-time chat application with group messaging, lazy-loaded message history and custom shadcn/ui components.",
+      "Built multi-channel notification systems: PWA push pipelines with Firebase Cloud Messaging (FCM) plus automated email and SMS delivery via SendGrid, Twilio and Resend.",
+      "Automated CI/CD deployment workflows with GitHub Actions across AWS and Firebase App Hosting, with media asset delivery via Cloudinary CDN.",
+      "Developed responsive web apps with Next.js, React, TypeScript and Tailwind CSS, using React Query and Zustand for client-side state management.",
+    ],
   },
   {
     id: "flexxited-intern",
-    role: "Software Developer Intern",
+    role: "Software Engineer Intern",
     company: "Flexxited",
-    period: "Oct 2023 – Jun 2024",
-    location: "Bengaluru, India / Remote",
+    period: "Sep 2023 – Jun 2024",
+    location: "Bengaluru / Remote",
     points: [
-      "Developed full-stack features across client projects using React, Next.js, TypeScript, and Node.js with Express.js backends.",
-      "Handled relational data modelling with PostgreSQL via Prisma ORM and real-time data with Firestore; implemented Firebase Authentication (email/password) for user management.",
-      "Contributed to SEO improvements including metadata optimisation, sitemap generation, and semantic HTML structure (H1/H2 hierarchy) across client websites.",
-      "Designed responsive UIs with Tailwind CSS; managed client-side state using Zustand and Redux Toolkit."
-    ]
+      "Developed full-stack features using React, Next.js, TypeScript and Node.js/Express across client projects.",
+      "Modelled data with PostgreSQL/Prisma and Firestore; implemented Firebase Authentication.",
+      "Improved SEO through metadata optimisation, sitemap generation and semantic HTML; built responsive UIs with Tailwind CSS, Zustand and Redux Toolkit.",
+    ],
   },
   {
     id: "dinnch",
-    role: "Freelance Full-Stack Developer",
+    role: "Freelance Software Engineer",
     company: "Dinnch",
-    period: "2024 (6 Sprints)",
-    location: "Nagpur, India / Remote",
+    period: "May 2023 – Sep 2023",
+    location: "Pune / Remote",
     points: [
-      "Co-designed and led development of Dinnch, a food delivery web app, as the primary developer in a 2-person team — from architecture to production launch.",
-      "Implemented real-time search, filtering, sorting, and pagination using Algolia, significantly improving product discovery for end users.",
-      "Integrated Razorpay for payment processing including a subscription model for recurring orders; handled webhook events for order lifecycle management.",
-      "Built authentication and user management using Firebase Authentication; used Firestore as the primary real-time database for orders and menus.",
-      "Delivered the full product across 6 agile sprints, managing scope, sprint planning, and cross-functional collaboration with the co-developer."
-    ]
+      "Designed and deployed a serverless architecture (200+ users) on Next.js, TypeScript and Firebase App Hosting, using Cloud Functions and scheduled cron jobs for background logic and automated workflows.",
+      "Architected a Firestore schema powering a custom meal engine letting subscribers select and customise next-day dishes by subscription tier.",
+      "Implemented Firebase Authentication with SMS/phone OTP verification; integrated Razorpay multi-tier subscriptions and marketplace orders with webhook-driven access lockouts on plan expiry.",
+      "Built transactional email pipelines with Resend, an admin/operations dashboard and a dispatch interface for delivery staff.",
+    ],
   },
   {
-    id: "foodiebee",
-    role: "Front-End Developer Intern",
-    company: "The Foodie Bee",
-    period: "Jun 2023 – Aug 2023",
-    location: "Nagpur, India",
+    id: "kreator",
+    role: "Freelance Software Engineer",
+    company: "Kreator.ai",
+    period: "Jan 2023 – May 2023",
+    location: "Remote",
     points: [
-      "Developed the frontend of a Restaurant Management System using React.js with four distinct portals: Customer, Kitchen, Staff, and Admin.",
-      "Used Zustand and React Query for efficient state management, ensuring seamless data flow and user experience across portals.",
-      "Collaborated with the backend team to integrate frontend components, conducted testing and debugging, and improved overall UX."
-    ]
-  }
+      "Built responsive, mobile-first interfaces with Next.js and Tailwind CSS integrated with RESTful APIs (async state, client-side error handling).",
+      "Optimised Core Web Vitals via lazy loading, dynamic imports and next/image; added GSAP/Framer Motion micro-interactions and accessibility (semantic HTML, keyboard navigation).",
+    ],
+  },
 ];
 
 export default function ExperienceSticky() {

@@ -11,7 +11,7 @@ interface Project {
   title: string;
   description: string;
   tags: string[];
-  image: string;
+  image?: string;
   link?: string;
 }
 
@@ -25,18 +25,25 @@ const projects: Project[] = [
     link: "https://184-197-46-203.sslip.io",
   },
   {
+    title: "Ops-Update (Jet ICU)",
+    description:
+      "An aviation operations platform for air ambulance and charter workflows, covering trips, aircraft, crew schedules, leave, leads, alerts, tasks, and in-app messaging. Features role-based access that gates modules and actions by permission, a month/week/day trips calendar with inline status updates, med-crew availability rules, printable PDF reports, and push notifications.",
+    tags: ["Next.js", "TypeScript", "Firebase", "Firebase Auth", "Firestore", "Typesense"],
+    link: "https://ops-update.com",
+  },
+  {
     title: "TrackMyCare.com",
     description:
       "A secure healthcare platform that centralises all medical reports from various clinics and hospitals in one place. Patients can manage, store, and share specific reports with doctors in just a few clicks — with Algolia powering instant search across records, Cloudinary for medical image delivery, SendGrid for email notifications, and Firebase Authentication for industry-standard security.",
-    tags: ["React", "TypeScript", "Firebase Auth", "Stripe", "Cloudinary", "Algolia", "SendGrid", "Tailwind CSS"],
+    tags: ["Next.js", "React", "TypeScript", "Firebase", "Firebase Auth", "Stripe", "Cloudinary", "Algolia", "SendGrid", "Tailwind CSS"],
     image: "/images/trackmycare.png",
     link: "https://trackmycare.com",
   },
   {
     title: "Medione.io",
     description:
-      "A comprehensive e-commerce health platform covering hair fall, weight loss, and skincare. Engineered with four distinct role-based modules (Customer, Admin, Doctor, Pharmacist) and a dedicated landing page. Features include a full product catalogue, Stripe payment integration, real-time admin dashboards, and strict Firebase Security Rules for fine-grained data access.",
-    tags: ["TypeScript", "Typesense", "Firestore", "Firebase Auth", "Stripe", "SendGrid", "Cloudinary"],
+      "A comprehensive e-commerce health platform covering hair fall, weight loss, and skincare. Engineered with four distinct role-based modules (Customer, Admin, Doctor, Pharmacist) and a dedicated landing page. Features include a full product catalogue, Stripe payment integration, real-time admin dashboards, a prescription reader that extracts text from uploads using Vertex AI (Gemini), and strict Firebase Security Rules for fine-grained data access.",
+    tags: ["TypeScript", "Typesense", "Firestore", "Firebase Auth", "Stripe", "SendGrid", "Cloudinary", "LLM", "Vertex AI"],
     image: "/images/medione.png",
     link: "https://medione.io",
   },
@@ -294,13 +301,19 @@ export default function ProjectsSection() {
 
                 {/* Right Side: Image */}
                 <div className="relative rounded-2xl w-full lg:w-[420px] xl:w-[520px] aspect-[16/10] lg:aspect-[16/9] overflow-hidden border border-white/5 bg-[#1a1a1a] flex-shrink-0">
-                  <Image
-                    src={project.image}
-                    alt={project.title}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 480px"
-                    className="project-image object-cover grayscale hover:grayscale-0 transition-all duration-[800ms] ease-in-out cursor-pointer hover:scale-105"
-                  />
+                  {project.image ? (
+                    <Image
+                      src={project.image}
+                      alt={project.title}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 480px"
+                      className="project-image object-cover grayscale hover:grayscale-0 transition-all duration-[800ms] ease-in-out cursor-pointer hover:scale-105"
+                    />
+                  ) : (
+                    <div className="absolute inset-0 flex items-center justify-center p-8 text-center text-2xl sm:text-3xl font-semibold tracking-tight text-[#a3a3a3]">
+                      {project.title}
+                    </div>
+                  )}
                 </div>
               </div>
             ))
