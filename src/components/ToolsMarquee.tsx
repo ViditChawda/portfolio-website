@@ -177,6 +177,55 @@ const tools: Tool[] = [
     borderColor: "rgba(255, 255, 255, 0.35)",
     bgTint: "rgba(255, 255, 255, 0.05)",
   },
+  {
+    name: "LLMs",
+    icon: "/icons/llm.svg",
+    color: "#C4A7FF",
+    borderColor: "rgba(196, 167, 255, 0.45)",
+    bgTint: "rgba(196, 167, 255, 0.06)",
+  },
+  {
+    name: "RAG",
+    icon: "/icons/rag.svg",
+    color: "#5EEAD4",
+    borderColor: "rgba(94, 234, 212, 0.45)",
+    bgTint: "rgba(94, 234, 212, 0.06)",
+  },
+  {
+    name: "GitHub Actions",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/githubactions/githubactions-original.svg",
+    color: "#2088FF",
+    borderColor: "rgba(32, 136, 255, 0.45)",
+    bgTint: "rgba(32, 136, 255, 0.06)",
+  },
+  {
+    name: "Redis",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redis/redis-original.svg",
+    color: "#FF4438",
+    borderColor: "rgba(255, 68, 56, 0.45)",
+    bgTint: "rgba(255, 68, 56, 0.06)",
+  },
+  {
+    name: "Prisma",
+    icon: "https://cdn.simpleicons.org/prisma/FFFFFF",
+    color: "#FFFFFF",
+    borderColor: "rgba(255, 255, 255, 0.45)",
+    bgTint: "rgba(255, 255, 255, 0.06)",
+  },
+  {
+    name: "Express",
+    icon: "https://cdn.simpleicons.org/express/FFFFFF",
+    color: "#FFFFFF",
+    borderColor: "rgba(255, 255, 255, 0.45)",
+    bgTint: "rgba(255, 255, 255, 0.06)",
+  },
+  {
+    name: "C++",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg",
+    color: "#659AD2",
+    borderColor: "rgba(101, 154, 210, 0.45)",
+    bgTint: "rgba(101, 154, 210, 0.06)",
+  },
 ];
 
 

@@ -54,7 +54,7 @@ export default function ContactSection() {
       } else {
         setStatus("error");
       }
-    } catch (err) {
+    } catch {
       setStatus("error");
     } finally {
       setIsSubmitting(false);
@@ -69,7 +69,7 @@ export default function ContactSection() {
             Get In Touch
           </p>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-white mb-6">
-            Let's build something.
+            Let&apos;s build something.
           </h2>
           <div className="w-10 h-px" style={{ background: "linear-gradient(90deg, transparent, rgba(248,248,248,0.3), transparent)" }} />
         </div>
