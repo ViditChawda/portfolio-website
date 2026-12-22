@@ -19,26 +19,15 @@ interface Project {
 
 const projects: Project[] = [
   {
-    title: "DocChat",
+    title: "Medione.io",
     description:
-      "A RAG application for chatting with PDFs, Word, and text files. Every answer is built only from the user's own documents, with numbered citations that open the exact passage and highlight it on the original PDF page. Combines pgvector semantic search with keyword search, streams answers from an LLM on Groq, and declines to answer when nothing relevant is found. Containerised with Docker and deployed on AWS EC2.",
-    tags: ["RAG", "LLM", "Next.js", "TypeScript", "Express", "PostgreSQL", "pgvector", "Prisma", "Docker", "AWS EC2", "DevOps"],
-    image: "/images/chat-with-documents.png",
-    width: 1600,
-    height: 900,
-    color: "#25324D",
-    link: "https://184-197-46-203.sslip.io",
-  },
-  {
-    title: "Ops-Update (Jet ICU)",
-    description:
-      "An aviation operations platform for air ambulance and charter workflows, covering trips, aircraft, crew schedules, leave, leads, alerts, tasks, and in-app messaging. Features role-based access that gates modules and actions by permission, a month/week/day trips calendar with inline status updates, med-crew availability rules, printable PDF reports, and push notifications.",
-    tags: ["Next.js", "TypeScript", "Firebase", "Firebase Auth", "Firestore", "Typesense"],
-    image: "/images/ops-update.svg",
+      "A comprehensive e-commerce health platform covering hair fall, weight loss, and skincare. Engineered with four distinct role-based modules (Customer, Admin, Doctor, Pharmacist) and a dedicated landing page. Features include a full product catalogue, Stripe payment integration, real-time admin dashboards, a prescription reader that extracts text from uploads using Vertex AI (Gemini), and strict Firebase Security Rules for fine-grained data access.",
+    tags: ["TypeScript", "Typesense", "Firestore", "Firebase Auth", "Stripe", "SendGrid", "Cloudinary", "LLM", "Vertex AI"],
+    image: "/images/medione.png",
     width: 1024,
-    height: 580,
-    color: "#17364D",
-    link: "https://ops-update.com",
+    height: 470,
+    color: "#3D1F4F",
+    link: "https://medione.io",
   },
   {
     title: "TrackMyCare.com",
@@ -52,15 +41,15 @@ const projects: Project[] = [
     link: "https://trackmycare.com",
   },
   {
-    title: "Medione.io",
+    title: "Ops-Update (Jet ICU)",
     description:
-      "A comprehensive e-commerce health platform covering hair fall, weight loss, and skincare. Engineered with four distinct role-based modules (Customer, Admin, Doctor, Pharmacist) and a dedicated landing page. Features include a full product catalogue, Stripe payment integration, real-time admin dashboards, a prescription reader that extracts text from uploads using Vertex AI (Gemini), and strict Firebase Security Rules for fine-grained data access.",
-    tags: ["TypeScript", "Typesense", "Firestore", "Firebase Auth", "Stripe", "SendGrid", "Cloudinary", "LLM", "Vertex AI"],
-    image: "/images/medione.png",
+      "An aviation operations platform for air ambulance and charter workflows, covering trips, aircraft, crew schedules, leave, leads, alerts, tasks, and in-app messaging. Features role-based access that gates modules and actions by permission, a month/week/day trips calendar with inline status updates, med-crew availability rules, printable PDF reports, and push notifications.",
+    tags: ["Next.js", "TypeScript", "Firebase", "Firebase Auth", "Firestore", "Typesense"],
+    image: "/images/ops-update.svg",
     width: 1024,
-    height: 470,
-    color: "#3D1F4F",
-    link: "https://medione.io",
+    height: 580,
+    color: "#17364D",
+    link: "https://ops-update.com",
   },
   {
     title: "Sportqo.com",
@@ -72,6 +61,17 @@ const projects: Project[] = [
     height: 663,
     color: "#2C3F31",
     link: "https://sportqo.com",
+  },
+  {
+    title: "DocChat",
+    description:
+      "A RAG application for chatting with PDFs, Word, and text files. Every answer is built only from the user's own documents, with numbered citations that open the exact passage and highlight it on the original PDF page. Combines pgvector semantic search with keyword search, streams answers from an LLM on Groq, and declines to answer when nothing relevant is found. Containerised with Docker and deployed on AWS EC2.",
+    tags: ["RAG", "LLM", "Next.js", "TypeScript", "Express", "PostgreSQL", "pgvector", "Prisma", "Docker", "AWS EC2", "DevOps"],
+    image: "/images/chat-with-documents.png",
+    width: 1600,
+    height: 900,
+    color: "#25324D",
+    link: "https://184-197-46-203.sslip.io",
   },
   {
     title: "Premkaksh.in",
@@ -129,7 +129,7 @@ const projects: Project[] = [
   },
 ];
 
-const FEATURED_COUNT = 4;
+const FEATURED_COUNT = 5;
 
 // Tags sorted by how many projects use them; the filter bar starts with the main ones
 const tagCounts = projects
