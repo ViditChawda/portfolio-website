@@ -2,9 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
+import { DURATION, EASE, onEnter, revealHeading, withMotion } from "@/lib/motion";
 
 const experiences = [
   {
@@ -65,33 +63,51 @@ const experiences = [
 
 export default function ExperienceSticky() {
   const sectionRef = useRef<HTMLElement>(null);
+  const headingRef = useRef<HTMLDivElement>(null);
+  const timelineRef = useRef<HTMLDivElement>(null);
   const blocksRef = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Fade up each block as it scrolls into view
+    return withMotion(sectionRef.current, () => {
+      revealHeading(headingRef.current);
+
+      // Timeline line draws itself as you scroll through the roles
+      gsap.fromTo(
+        ".timeline-progress",
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: timelineRef.current,
+            start: "top 70%",
+            end: "bottom 70%",
+            scrub: 0.5,
+          },
+        }
+      );
+
+      // Each role: the dot pops as the line reaches it, then the details slide in
       blocksRef.current.forEach((block) => {
         if (!block) return;
-        gsap.fromTo(
-          block,
-          { opacity: 0, y: 50 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.8,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: block,
-              start: "top 80%",
-              toggleActions: "play none none reverse"
-            }
-          }
-        );
+        gsap
+          .timeline({
+            defaults: { ease: EASE, duration: DURATION },
+            scrollTrigger: onEnter(block, "top 70%"),
+          })
+          .fromTo(
+            block.querySelector(".timeline-dot"),
+            { scale: 0 },
+            { scale: 1, duration: 0.5, ease: "back.out(2)" }
+          )
+          .fromTo(
+            block.querySelectorAll(".timeline-header, li"),
+            { x: 20, opacity: 0 },
+            { x: 0, opacity: 1, stagger: 0.05 },
+            0.1
+          );
       });
-
-    }, sectionRef);
-
-    return () => ctx.revert();
+    });
   }, []);
 
   return (
@@ -99,14 +115,15 @@ export default function ExperienceSticky() {
       <div className="max-w-[1400px] mx-auto flex flex-col lg:flex-row gap-16 lg:gap-32">
         
         {/* Left Column (Sticky) */}
-        <div className="lg:w-[30%] flex flex-col items-start h-fit lg:sticky lg:top-32 z-10">
+        <div ref={headingRef} className="lg:w-[30%] flex flex-col items-start h-fit lg:sticky lg:top-32 z-10">
           <p className="text-xs tracking-[0.4em] uppercase mb-4 text-[#7B7B7B]">Career</p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight text-white mb-6">Experience</h2>
           <div className="w-10 h-px bg-white/20" />
         </div>
 
         {/* Right Column (Scrolls) */}
-        <div className="lg:w-[70%] flex flex-col gap-20 border-l border-white/5 pl-8 lg:pl-16 relative">
+        <div ref={timelineRef} className="lg:w-[70%] flex flex-col gap-20 border-l border-white/5 pl-8 lg:pl-16 relative">
+          <div aria-hidden className="timeline-progress absolute -left-px top-0 h-full w-px bg-white/30 origin-top" />
           {experiences.map((exp, index) => (
             <div 
               key={exp.id} 
@@ -114,9 +131,9 @@ export default function ExperienceSticky() {
               className="relative"
             >
               {/* Timeline dot */}
-              <div className="absolute -left-[37px] lg:-left-[69px] top-2 w-3 h-3 bg-[#222] border-2 border-white/30 rounded-full" />
+              <div className="timeline-dot absolute -left-[37px] lg:-left-[69px] top-2 w-3 h-3 bg-[#222] border-2 border-white/30 rounded-full" />
               
-              <div className="flex flex-col sm:flex-row justify-between items-start gap-4 mb-6">
+              <div className="timeline-header flex flex-col sm:flex-row justify-between items-start gap-4 mb-6">
                 <div>
                   <h3 className="text-2xl font-semibold text-white mb-1 tracking-tight">{exp.role}</h3>
                   <p className="text-lg text-[#7B7B7B] font-medium">{exp.company}</p>

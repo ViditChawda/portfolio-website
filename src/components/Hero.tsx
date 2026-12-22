@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
+import { withMotion } from "@/lib/motion";
 
 export default function Hero() {
   const containerRef = useRef<HTMLElement>(null);
@@ -10,7 +11,7 @@ export default function Hero() {
   const splashRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
+    return withMotion(containerRef.current, () => {
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
       // Set initial states for static content
@@ -41,9 +42,7 @@ export default function Hero() {
         duration: 1.5,
         ease: "power2.out",
       }, 0.8);
-    }, containerRef);
-
-    return () => ctx.revert();
+    });
   }, []);
 
   return (
